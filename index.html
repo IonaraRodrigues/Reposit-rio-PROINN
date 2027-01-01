@@ -382,6 +382,20 @@
         <div id="mAbnt" class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs border border-slate-200 dark:border-slate-800 select-all"></div>
       </div>
 
+            <!-- Diário de Bordo / Relatos de Aplicação na Escola -->
+      <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-3">
+        <p class="text-xs font-bold uppercase text-amber-700 dark:text-amber-300">Diário de Bordo • Relatos de Aplicação na Escola</p>
+        <div id="relatosList" class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <strong>CEEINFOR Mãe Stella (Nov/2026):</strong> Aplicado no auditório durante o Aulão ENEM com alta participação estudantil e redução visível da tensão pré-prova.
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <input id="novoRelatoInput" type="text" placeholder="Registre como foi aplicar este recurso na sua escola..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+          <button type="button" onclick="addRelato()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">Registrar</button>
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-200 dark:border-slate-800">
         <div class="flex items-center gap-3">
           <img id="mQr" src="" alt="QR Code de acesso" class="w-16 h-16 rounded-xl bg-white p-1 border border-slate-200" />
