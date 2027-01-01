@@ -201,6 +201,126 @@
 
     <!-- Grid de Produções -->
     <section id="resourcesGrid" aria-label="Acervo de produções pedagógicas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+        <!-- Rede Multicampi UNEB (Bahia) -->
+    <section aria-label="Rede Multicampi PROINN Bahia" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-amber-600 dark:text-amber-400">Articulação Territorial • Bahia</span>
+          <h2 class="text-xl font-extrabold mt-0.5">Rede Multicampi PROINN / UNEB</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Clique em um campus para filtrar ou visualizar os núcleos conectados na educação básica baiana.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">24 Departamentos • Bahia</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <button onclick="document.getElementById('searchInput').value='CEEINFOR'; renderResources(); document.getElementById('searchInput').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-blue-700 dark:text-blue-400">Campus I • Salvador</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCET • Núcleo de Química & CEEINFOR Mãe Stella</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Ciências Biológicas'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-emerald-700 dark:text-emerald-400">Campus II • Alagoinhas</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCET • Licenciaturas em Ciências Biológicas e Química</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Matemática'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-amber-600 dark:text-amber-400">Campus VI • Caetité</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCH • Núcleo de Matemática e Ensino de Ciências</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Pedagogia & Inclusão'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-rose-600 dark:text-rose-400">Campus III • Juazeiro</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCH • Pedagogia, Educação Inclusiva e Semiárido</p>
+        </button>
+      </div>
+    </section>
+    <!-- Rede Multicampi UNEB (Bahia) -->
+    <section aria-label="Rede Multicampi PROINN Bahia" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-amber-600 dark:text-amber-400">Articulação Territorial • Bahia</span>
+          <h2 class="text-xl font-extrabold mt-0.5">Rede Multicampi PROINN / UNEB</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Clique em um campus para filtrar ou visualizar os núcleos conectados na educação básica baiana.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">24 Departamentos • Bahia</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <button onclick="document.getElementById('searchInput').value='CEEINFOR'; renderResources(); document.getElementById('searchInput').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-blue-700 dark:text-blue-400">Campus I • Salvador</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCET • Núcleo de Química & CEEINFOR Mãe Stella</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Ciências Biológicas'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-emerald-700 dark:text-emerald-400">Campus II • Alagoinhas</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCET • Licenciaturas em Ciências Biológicas e Química</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Matemática'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-amber-600 dark:text-amber-400">Campus VI • Caetité</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCH • Núcleo de Matemática e Ensino de Ciências</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Pedagogia & Inclusão'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-rose-600 dark:text-rose-400">Campus III • Juazeiro</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCH • Pedagogia, Educação Inclusiva e Semiárido</p>
+        </button>
+      </div>
+    </section>
+    <!-- Rede Multicampi UNEB (Bahia) -->
+    <section aria-label="Rede Multicampi PROINN Bahia" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-amber-600 dark:text-amber-400">Articulação Territorial • Bahia</span>
+          <h2 class="text-xl font-extrabold mt-0.5">Rede Multicampi PROINN / UNEB</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Clique em um campus para filtrar ou visualizar os núcleos conectados na educação básica baiana.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">24 Departamentos • Bahia</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <button onclick="document.getElementById('searchInput').value='CEEINFOR'; renderResources(); document.getElementById('searchInput').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-blue-700 dark:text-blue-400">Campus I • Salvador</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCET • Núcleo de Química & CEEINFOR Mãe Stella</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Ciências Biológicas'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-emerald-700 dark:text-emerald-400">Campus II • Alagoinhas</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCET • Licenciaturas em Ciências Biológicas e Química</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Matemática'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-amber-600 dark:text-amber-400">Campus VI • Caetité</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCH • Núcleo de Matemática e Ensino de Ciências</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Pedagogia & Inclusão'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-rose-600 dark:text-rose-400">Campus III • Juazeiro</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCH • Pedagogia, Educação Inclusiva e Semiárido</p>
+        </button>
+      </div>
+    </section>
+    <!-- Rede Multicampi UNEB (Bahia) -->
+    <section aria-label="Rede Multicampi PROINN Bahia" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-amber-600 dark:text-amber-400">Articulação Territorial • Bahia</span>
+          <h2 class="text-xl font-extrabold mt-0.5">Rede Multicampi PROINN / UNEB</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Clique em um campus para filtrar ou visualizar os núcleos conectados na educação básica baiana.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">24 Departamentos • Bahia</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <button onclick="document.getElementById('searchInput').value='CEEINFOR'; renderResources(); document.getElementById('searchInput').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-blue-700 dark:text-blue-400">Campus I • Salvador</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCET • Núcleo de Química & CEEINFOR Mãe Stella</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Ciências Biológicas'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-emerald-700 dark:text-emerald-400">Campus II • Alagoinhas</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCET • Licenciaturas em Ciências Biológicas e Química</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Matemática'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-amber-600 dark:text-amber-400">Campus VI • Caetité</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCH • Núcleo de Matemática e Ensino de Ciências</p>
+        </button>
+        <button onclick="document.getElementById('subprojectFilter').value='Pedagogia & Inclusão'; renderResources(); document.getElementById('subprojectFilter').scrollIntoView();" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-left transition">
+          <p class="font-extrabold text-rose-600 dark:text-rose-400">Campus III • Juazeiro</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">DCH • Pedagogia, Educação Inclusiva e Semiárido</p>
+        </button>
+      </div>
+    </section>
 
   </main>
 
