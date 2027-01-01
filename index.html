@@ -1027,7 +1027,9 @@
       div.innerHTML = `<strong>Relato Docente (2027):</strong> ${input.value}`;
       document.getElementById('relatosList').appendChild(div);
       input.value = "";
-    }
+      window.addEventListener('offline', () => document.getElementById('offlineBanner').classList.remove('hidden'));
+      window.addEventListener('online', () => document.getElementById('offlineBanner').classList.add('hidden'));
+     }
 
     renderCarousel();
     renderResources();
