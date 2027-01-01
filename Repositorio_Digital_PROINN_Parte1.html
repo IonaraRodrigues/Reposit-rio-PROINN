@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROINN EDU | Repositório Digital Aberto de Iniciação à Docência (UNEB)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            accessible: ['Atkinson Hyperlegible', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            uneb: {
+              blue: '#0F294A',
+              royal: '#1E3A8A',
+              gold: '#D97706',
+              solar: '#F59E0B',
+              coral: '#E11D48',
+              emerald: '#059669'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --base-font-size: 16px; }
+    html { font-size: var(--base-font-size); scroll-behavior: smooth; }
+    body.dyslexia-font, body.dyslexia-font * {
+      font-family: 'Atkinson Hyperlegible', sans-serif !important;
+      letter-spacing: 0.03em;
+      word-spacing: 0.08em;
+      line-height: 1.65;
+    }
+    body.high-contrast, body.high-contrast * {
+      background-color: #000000 !important;
+      color: #FFFF00 !important;
+      border-color: #FFFF00 !important;
+      box-shadow: none !important;
+    }
+    body.high-contrast a, body.high-contrast button {
+      color: #00FFFF !important;
+      outline: 1px solid #00FFFF !important;
+    }
+    .glass {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .bento-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .bento-card:hover { transform: translateY(-4px); }
+    *:focus-visible { outline: 3px solid #F59E0B !important; outline-offset: 2px; }
+    @media print {
+      body * { visibility: hidden; }
+      #lessonPlanPrintArea, #lessonPlanPrintArea * { visibility: visible; }
+      #lessonPlanPrintArea {
+        position: absolute; left: 0; top: 0; width: 100%;
+        background: white !important; color: black !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#081120] dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-amber-500 focus:text-slate-950 focus:font-bold focus:rounded-lg">
+    Pular para o conteúdo principal (Alt+1)
+  </a>
+
+  <div id="ariaAnnouncer" class="sr-only" aria-live="polite"></div>
+
+  <!-- Barra de Acessibilidade Universal -->
+  <div role="region" aria-label="Barra de Acessibilidade" class="bg-[#0F294A] text-white border-b border-amber-500/30 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-amber-400 flex items-center gap-1">
+          <i data-lucide="accessibility" class="w-4 h-4"></i> Acessibilidade Universal
+        </span>
+        <span class="hidden md:inline text-slate-300">Atalhos: Alt+1 Conteúdo | Alt+2 Busca | Esc Fechar</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="changeFontSize(-1)" aria-label="Diminuir fonte" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 font-bold">A-</button>
+        <button onclick="resetFontSize()" aria-label="Fonte padrão" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 font-bold">A</button>
+        <button onclick="changeFontSize(1)" aria-label="Aumentar fonte" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 font-bold">A+</button>
+        <button onclick="toggleDyslexiaFont()" id="btnDyslexia" aria-pressed="false" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 flex items-center gap-1">
+          <i data-lucide="type" class="w-3.5 h-3.5"></i> Leitura Fácil
+        </button>
+        <button onclick="toggleHighContrast()" id="btnContrast" aria-pressed="false" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 flex items-center gap-1">
+          <i data-lucide="contrast" class="w-3.5 h-3.5"></i> Alto Contraste
+        </button>
+        <button onclick="speakPageSummary()" id="btnSpeakPage" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 flex items-center gap-1">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Ouvir Página
+        </button>
+        <button onclick="activateVLibras()" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold hover:bg-emerald-500 flex items-center gap-1">
+          <i data-lucide="hand" class="w-3.5 h-3.5"></i> VLibras
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Institucional PROINN / UNEB -->
+  <header class="sticky top-0 z-40 glass bg-white/90 dark:bg-[#081120]/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0F294A] via-blue-800 to-amber-600 flex items-center justify-center text-white shadow-lg border border-amber-400/30">
+          <i data-lucide="atom" class="w-6 h-6 text-amber-300"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1 font-extrabold text-xl tracking-tight">
+            <span class="text-blue-700 dark:text-blue-400">P</span><span class="text-emerald-600 dark:text-emerald-400">R</span><span class="text-amber-500">O</span><span class="text-rose-600 dark:text-rose-400">I</span><span class="text-purple-600 dark:text-purple-400">N</span><span class="text-cyan-600 dark:text-cyan-400">N</span>
+            <span class="text-slate-800 dark:text-white ml-1">EDU</span>
+            <span class="hidden sm:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 ml-1">UNEB • Norma Neyde</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">Repositório Digital Aberto dos Subprojetos de Iniciação à Docência</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleTheme()" aria-label="Alternar modo claro e escuro" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+        </button>
+        <button onclick="openSubmitModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0F294A] to-blue-700 hover:from-blue-900 hover:to-blue-600 text-white font-bold text-sm shadow-lg border border-amber-400/20 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-amber-300"></i>
+          <span>Compartilhar Produção</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Carrossel Hero Institucional Realista -->
+    <section aria-roledescription="carrossel" aria-label="Destaques e Missão do PROINN" class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0F294A] via-[#163660] to-[#0b1d36] text-white border border-amber-500/30 shadow-2xl">
+      <div id="carouselTrack" class="p-6 sm:p-10"></div>
+      <div class="px-6 sm:px-10 pb-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+        <div class="flex items-center gap-2" id="carouselDots" role="tablist"></div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCarouselPlay()" id="carouselPlayBtn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="pause" class="w-3.5 h-3.5"></i> <span>Pausar</span>
+          </button>
+          <button onclick="prevSlide()" aria-label="Slide anterior" class="p-2 rounded-lg bg-white/10 hover:bg-white/20">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button onclick="nextSlide()" aria-label="Próximo slide" class="p-2 rounded-lg bg-white/10 hover:bg-white/20">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel de Busca e Filtros -->
+    <section aria-label="Pesquisa e filtros" class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5 relative">
+          <label for="searchInput" class="sr-only">Pesquisar produções</label>
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-3"></i>
+          <input id="searchInput" oninput="renderResources()" type="text" placeholder="Buscar por título, autor(a), escola ou habilidade BNCC..." class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+        </div>
+        <div class="md:col-span-4">
+          <label for="subprojectFilter" class="sr-only">Subprojeto</label>
+          <select id="subprojectFilter" onchange="renderResources()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <option value="ALL">Todos os Subprojetos / Núcleos PROINN</option>
+            <option value="Química">Núcleo de Licenciatura em Química</option>
+            <option value="Biologia">Núcleo de Ciências Biológicas</option>
+            <option value="Matemática">Núcleo de Matemática</option>
+            <option value="Pedagogia">Núcleo de Pedagogia & Inclusão</option>
+            <option value="Linguagens">Núcleo de Linguagens & Humanas</option>
+          </select>
+        </div>
+        <div class="md:col-span-3">
+          <label for="duaFilter" class="sr-only">Nível DUA</label>
+          <select id="duaFilter" onchange="renderResources()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <option value="ALL">Todos os Níveis DUA</option>
+            <option value="Nível 3">Nível 3 • Inclusivo / Adaptado</option>
+            <option value="Nível 2">Nível 2 • Editável / Adaptável</option>
+            <option value="Nível 1">Nível 1 • Descrição Textual</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setTypeFilter('ALL')" data-type="ALL" class="chip-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0F294A] text-white transition">Todos (<span id="countAll">0</span>)</button>
+          <button onclick="setTypeFilter('Aplicativo Web')" data-type="Aplicativo Web" class="chip-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Apps & Simuladores</button>
+          <button onclick="setTypeFilter('Material Didático')" data-type="Material Didático" class="chip-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Listas, Roteiros & Jogos</button>
+          <button onclick="setTypeFilter('Acolhimento & Extensão')" data-type="Acolhimento & Extensão" class="chip-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Acolhimento & Mobilização</button>
+        </div>
+        <button onclick="exportJson()" class="text-xs font-semibold text-blue-600 dark:text-amber-400 hover:underline flex items-center gap-1">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar Acervo (.JSON)
+        </button>
+      </div>
+    </section>
+
+    <!-- Grid de Produções -->
+    <section id="resourcesGrid" aria-label="Acervo de produções pedagógicas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060d18] py-8 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2 px-4">
+    <p class="font-bold text-slate-700 dark:text-slate-200">PROINN EDU — Universidade do Estado da Bahia (UNEB)</p>
+    <p>Programa de Iniciação à Docência Norma Neyde • Recursos Educacionais Abertos (Licença CC BY-NC-SA 4.0)</p>
+    <p>Acessibilidade em conformidade com WCAG 2.2 AA & Desenho Universal para a Aprendizagem (DUA)</p>
+  </footer>
+
+  <!-- Modal de Detalhes do Recurso -->
+  <div id="detailModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 glass">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300 font-bold"></span>
+            <span id="mDuaBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-bold"></span>
+          </div>
+          <h2 id="mTitle" class="text-2xl font-extrabold mt-2"></h2>
+          <p id="mAuthor" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" aria-label="Fechar" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Barra de Ações Pedagógicas -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openLessonPlanModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Gerar Plano de Aula (PDF)
+        </button>
+        <button onclick="openProjectorMode()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow">
+          <i data-lucide="presentation" class="w-4 h-4"></i> Modo Projetor / QR Gigante
+        </button>
+        <button onclick="speakText(document.getElementById('mDesc').innerText + '. ' + document.getElementById('mAltText').innerText)" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="volume-2" class="w-4 h-4"></i> Ouvir Ficha Completa
+        </button>
+      </div>
+
+      <p id="mDesc" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+
+      <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
+        <p class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Descrição Alternativa & Recursos Inclusivos (DUA)</p>
+        <p id="mAltText" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+        <p class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400">Alinhamento Curricular (BNCC / DCRB / ENEM)</p>
+        <p id="mBncc" class="text-xs font-mono text-slate-700 dark:text-slate-300"></p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase text-slate-500">Referência Bibliográfica (ABNT NBR 6023)</span>
+          <button onclick="copyAbnt()" id="copyAbntBtn" class="text-xs font-bold text-blue-600 dark:text-amber-400 hover:underline flex items-center gap-1">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Citação ABNT
+          </button>
+        </div>
+        <div id="mAbnt" class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs border border-slate-200 dark:border-slate-800 select-all"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <img id="mQr" src="" alt="QR Code de acesso" class="w-16 h-16 rounded-xl bg-white p-1 border border-slate-200" />
+          <div class="text-xs">
+            <p class="font-bold">Acesso Rápido em Sala</p>
+            <p class="text-slate-500">Escaneie o QR Code no celular</p>
+          </div>
+        </div>
+        <a id="mLink" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#0F294A] hover:bg-blue-800 text-white font-bold text-sm flex items-center gap-2 shadow-lg">
+          <span>Abrir Material</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Gerador Instantâneo de Plano de Aula -->
+  <div id="lessonPlanModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 glass">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b pb-4 no-print">
+        <h2 class="text-lg font-extrabold text-[#0F294A]">Plano de Aula Estruturado</h2>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4"></i> Imprimir / Salvar PDF
+          </button>
+          <button onclick="closeLessonPlanModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="lessonPlanPrintArea" class="space-y-4 text-sm">
+        <div class="border-b-2 border-[#0F294A] pb-3">
+          <p class="text-xs font-bold uppercase text-[#0F294A]">Universidade do Estado da Bahia (UNEB) • Programa de Iniciação à Docência (PROINN)</p>
+          <h3 id="lpTitle" class="text-xl font-extrabold mt-1"></h3>
+          <p id="lpMeta" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border text-xs">
+          <p><strong>Componente / Área:</strong> <span id="lpArea"></span></p>
+          <p><strong>Duração Sugerida:</strong> 1 a 2 aulas (50 a 100 minutos)</p>
+          <p><strong>Etapa de Ensino:</strong> Ensino Médio (Educação Básica)</p>
+          <p><strong>Acessibilidade (DUA):</strong> <span id="lpDua"></span></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0F294A] uppercase text-xs mb-1">1. Competências e Habilidades (BNCC / DCRB / ENEM)</h4>
+          <p id="lpBncc" class="text-xs bg-slate-50 p-3 rounded-lg border"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0F294A] uppercase text-xs mb-1">2. Objetivo Geral de Aprendizagem</h4>
+          <p id="lpObj" class="text-xs leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0F294A] uppercase text-xs mb-1">3. Encaminhamento Metodológico</h4>
+          <ul id="lpSteps" class="list-disc pl-5 space-y-1.5 text-xs leading-relaxed"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0F294A] uppercase text-xs mb-1">4. Adaptações Inclusivas (DUA)</h4>
+          <p id="lpIncl" class="text-xs leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0F294A] uppercase text-xs mb-1">5. Referência Bibliográfica (ABNT NBR 6023)</h4>
+          <p id="lpAbnt" class="text-xs font-mono bg-slate-50 p-3 rounded-lg border"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Modo Projetor / QR Code Gigante -->
+  <div id="projectorModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden flex-col justify-between p-6 sm:p-12 bg-[#07101f] text-white">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold text-xs uppercase">PROINN • UNEB • Modo Sala de Aula / Auditório</span>
+        <span id="pjMeta" class="text-sm text-slate-300 font-semibold"></span>
+      </div>
+      <button onclick="closeProjectorMode()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-bold flex items-center gap-2">
+        <i data-lucide="minimize-2" class="w-4 h-4"></i> Sair da Projeção (Esc)
+      </button>
+    </div>
+
+    <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+      <div class="lg:col-span-7 space-y-5">
+        <h2 id="pjTitle" class="text-3xl sm:text-5xl font-extrabold leading-tight text-amber-300"></h2>
+        <p id="pjDesc" class="text-lg sm:text-2xl text-slate-200 leading-relaxed"></p>
+        <div class="p-4 rounded-2xl bg-white/10 border border-white/15 text-base sm:text-lg text-emerald-300 font-semibold">
+          Aponte a câmera do seu celular para o QR Code ao lado para acessar imediatamente o recurso interativo.
+        </div>
+      </div>
+      <div class="lg:col-span-5 flex flex-col items-center justify-center bg-white p-6 rounded-3xl shadow-2xl">
+        <img id="pjQr" src="" alt="QR Code ampliado" class="w-64 h-64 sm:w-80 sm:h-80 object-contain" />
+        <p class="text-slate-900 font-extrabold text-lg mt-3">Escaneie para Acessar</p>
+      </div>
+    </div>
+
+    <div class="text-center text-xs text-slate-400">
+      Programa de Iniciação à Docência Norma Neyde (PROINN) • Recurso Educacional Aberto
+    </div>
+  </div>
+
+  <!-- Modal Submeter Nova Produção -->
+  <div id="submitModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 glass">
+    <form onsubmit="handleNewResource(event)" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold">Publicar Produção no Repositório PROINN</h2>
+        <button type="button" onclick="closeSubmitModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold mb-1">Título do Recurso / Atividade Pedagógica *</label>
+          <input required id="fTitle" type="text" placeholder="Ex: Sequência Didática de Química Orgânica" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Discente(s) Autor(a) *</label>
+            <input required id="fAuthor" type="text" value="Ionara da Silva Rodrigues" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Subprojeto / Núcleo *</label>
+            <select id="fSubproject" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="Química">Núcleo de Licenciatura em Química</option>
+              <option value="Biologia">Núcleo de Ciências Biológicas</option>
+              <option value="Matemática">Núcleo de Matemática</option>
+              <option value="Pedagogia">Núcleo de Pedagogia & Inclusão</option>
+              <option value="Linguagens">Núcleo de Linguagens & Humanas</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Tipo de Produção</label>
+            <select id="fType" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="Aplicativo Web">Aplicativo Web / Simulador</option>
+              <option value="Material Didático">Material Didático / Lista / Jogo</option>
+              <option value="Acolhimento & Extensão">Acolhimento & Mobilização</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Nível de Acessibilidade (DUA) *</label>
+            <select id="fDua" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="Nível 1">Nível 1 • Convencional com descrição</option>
+              <option value="Nível 2">Nível 2 • Editável / Adaptável</option>
+              <option value="Nível 3">Nível 3 • Inclusivo na origem</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Escola Parceira & Orientador(a) *</label>
+          <input required id="fSchool" type="text" value="CEEINFOR Mãe Stella • Orientador: Prof. Ródnei Almeida Souza" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Habilidade BNCC / Matriz ENEM</label>
+          <input id="fBncc" type="text" placeholder="Ex: EM13CNT101 • Competência Geral 5" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Descrição Pedagógica e Metodologia *</label>
+          <textarea required id="fDesc" rows="3" placeholder="Descreva os objetivos educativos e como aplicar na escola..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Descrição Alternativa & Adaptações Inclusivas (DUA)</label>
+          <textarea id="fAltText" rows="2" placeholder="Descreva imagens ou recursos visuais para leitores de tela..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Link de Acesso (GitHub, Drive, Canva, PDF) *</label>
+          <input required id="fLink" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+      </div>
+
+      <button type="submit" class="w-full py-3 rounded-xl bg-[#0F294A] hover:bg-blue-800 text-white font-bold text-sm shadow-lg transition">
+        Publicar no Acervo Aberto PROINN
+      </button>
+    </form>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        tag: "Missão Institucional • UNEB",
+        title: "Universidade e Escola Pública de Mãos Dadas",
+        text: "O Programa de Iniciação à Docência Norma Neyde (PROINN) fortalece a formação inicial de professores na Bahia, integrando teoria acadêmica e prática viva no cotidiano escolar.",
+        img: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80",
+        alt: "Docente dialogando ativamente com estudantes em sala de aula iluminada"
+      },
+      {
+        tag: "Tecnologia & Inovação Pedagógica",
+        title: "Recursos Digitais Criados por Licenciandos",
+        text: "De aplicativos interativos como a Cabine de Fotos ENEM e o QuimiQuadro Studio a simulados comentados: soluções reais desenvolvidas para engajar a juventude.",
+        img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+        alt: "Estudantes e licenciandos utilizando computadores e recursos digitais em atividade colaborativa"
+      },
+      {
+        tag: "Acolhimento, Ancestralidade & Inclusão",
+        title: "Educação Humanizada e Acessível a Todos",
+        text: "Valorizando a identidade afro-baiana, o cuidado socioemocional e o Desenho Universal para a Aprendizagem (DUA) para que nenhuma pessoa fique de fora do conhecimento.",
+        img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+        alt: "Grupo diverso de jovens estudantes sorrindo em momento de acolhimento e integração escolar"
+      }
+    ];
+
+    const defaultResources = [
+      {
+        id: 1,
+        title: "Cabine de Fotos ENEM (App Web Interativo)",
+        author: "Ionara da Silva Rodrigues",
+        subproject: "Química",
+        school: "CEEINFOR Mãe Stella • Orientador: Prof. Ródnei Almeida Souza",
+        type: "Aplicativo Web",
+        dua: "Nível 2",
+        year: 2026,
+        bncc: "BNCC Competência Geral 5 (Cultura Digital) & Competência 8 (Autoconhecimento e Autocuidado)",
+        desc: "Aplicação web interativa desenvolvida para os aulões preparatórios do ENEM. Permite aos estudantes registrarem fotos com plaquinhas temáticas de Ciências da Natureza e mensagens motivacionais, reduzindo a ansiedade pré-prova.",
+        altText: "Interface digital responsiva com alto contraste, botões rotulados para câmera e plaquinhas temáticas científicas. Pode ser projetada em telão ou acessada via QR Code.",
+        link: "https://github.com",
+        likes: 52
+      },
+      {
+        id: 2,
+        title: "QuimiQuadro Studio: Lousa Interativa & Tabela Periódica",
+        author: "Ionara da Silva Rodrigues",
+        subproject: "Química",
+        school: "UNEB Campus I / DCET • Licenciatura em Química",
+        type: "Aplicativo Web",
+        dua: "Nível 3",
+        year: 2026,
+        bncc: "EM13CNT201 • EM13CNT301 (Modelos atômicos, tabela periódica e experimentação digital)",
+        desc: "Quadro branco digital especializado para o ensino de Química com traço caligráfico, modo diurno/noturno, tabela periódica interativa integrada e telão simultâneo para vídeos experimentais.",
+        altText: "Possui alternância nativa entre modo claro e escuro, zoom ampliado na tabela periódica e leitura estruturada dos elementos químicos.",
+        link: "https://github.com",
+        likes: 64
+      },
+      {
+        id: 3,
+        title: "Sistematização de Questões Comentadas do ENEM (2019–2025)",
+        author: "Ionara da Silva Rodrigues",
+        subproject: "Química",
+        school: "CEEINFOR Mãe Stella • Orientador: Prof. Ródnei Almeida Souza",
+        type: "Material Didático",
+        dua: "Nível 2",
+        year: 2026,
+        bncc: "Matriz de Referência ENEM (Ciências da Natureza) • EM13CNT104 • EM13CNT205",
+        desc: "Curadoria pedagógica das provas oficiais do Inep (edições 2019 a 2025) organizada por habilidades recorrentes para resolução dialogada nos aulões do Ensino Médio.",
+        altText: "Documento digital estruturado em texto selecionável, permitindo ampliação tipográfica e leitura por softwares leitores de tela.",
+        link: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos",
+        likes: 41
+      },
+      {
+        id: 4,
+        title: "Kit de Mobilização & Acolhimento Socioemocional (Aulões ENEM)",
+        author: "Ionara da Silva Rodrigues",
+        subproject: "Química",
+        school: "CEEINFOR Mãe Stella • @experimentecomciencia",
+        type: "Acolhimento & Extensão",
+        dua: "Nível 1",
+        year: 2026,
+        bncc: "BNCC Competências Gerais 8 e 9 (Empatia, Cooperação e Saúde Emocional na Escola)",
+        desc: "Conjunto de cartazes de divulgação institucional (4º e 5º Aulões de Ciências da Natureza) e cartões motivacionais personalizados entregues com caneta e bombom no encerramento do ciclo preparatório.",
+        altText: "Cartazes ilustrados com vidrarias de laboratório, dupla hélice de DNA, microscópio e representações afro-brasileiras da ciência, acompanhados de cartões com mensagens de incentivo.",
+        link: "https://instagram.com",
+        likes: 58
+      }
+    ];
+
+    let resources = JSON.parse(localStorage.getItem('proinn_uneb_resources_v2')) || defaultResources;
+    let currentType = 'ALL';
+    let currentSlide = 0;
+    let carouselPlaying = true;
+    let activeResource = null;
+    let fontSize = 16;
+
+    function announce(msg) {
+      document.getElementById('ariaAnnouncer').innerText = msg;
+    }
+
+    function renderCarousel() {
+      const s = slides[currentSlide];
+      document.getElementById('carouselTrack').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block text-xs font-mono uppercase px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 font-bold">${s.tag}</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">${s.title}</h1>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">${s.text}</p>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="${s.img}" alt="${s.alt}" class="w-full h-56 sm:h-64 object-cover rounded-2xl border-2 border-amber-400/40 shadow-xl" />
+          </div>
+        </div>
+      `;
+      document.getElementById('carouselDots').innerHTML = slides.map((_, i) => `<button onclick="goToSlide(${i})" role="tab" aria-selected="${i === currentSlide}" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-amber-400' : 'w-2.5 bg-white/30 hover:bg-white/60'}"></button>`).join('');
+    }
+
+    function nextSlide() { currentSlide = (currentSlide + 1) % slides.length; renderCarousel(); }
+    function prevSlide() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; renderCarousel(); }
+    function goToSlide(index) { currentSlide = index; renderCarousel(); }
+
+    function toggleCarouselPlay() {
+      carouselPlaying = !carouselPlaying;
+      const btn = document.getElementById('carouselPlayBtn');
+      btn.innerHTML = carouselPlaying
+        ? `<i data-lucide="pause" class="w-3.5 h-3.5"></i> <span>Pausar</span>`
+        : `<i data-lucide="play" class="w-3.5 h-3.5"></i> <span>Reproduzir</span>`;
+      lucide.createIcons();
+    }
+
+    setInterval(() => { if (carouselPlaying) nextSlide(); }, 7000);
+
+    function formatAbnt(r) {
+      const parts = r.author.trim().split(' ');
+      const lastName = parts[parts.length - 1].toUpperCase();
+      const firstNames = parts.slice(0, -1).join(' ');
+      return `${lastName}, ${firstNames}. ${r.title}. Salvador: UNEB / PROINN (Núcleo de ${r.subproject}), ${r.year}. Recurso Educacional Aberto (${r.type}). Disponível em: ${r.link}. Acesso em: 30 dez. 2026.`;
+    }
+
+    function setTypeFilter(type) {
+      currentType = type;
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.className = btn.dataset.type === type
+          ? "chip-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0F294A] text-white transition"
+          : "chip-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+      });
+      renderResources();
+    }
+
+    function renderResources() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const sub = document.getElementById('subprojectFilter').value;
+      const dua = document.getElementById('duaFilter').value;
+      const grid = document.getElementById('resourcesGrid');
+
+      document.getElementById('countAll').innerText = resources.length;
+
+      const filtered = resources.filter(r => {
+        const matchQ = r.title.toLowerCase().includes(query) ||
+                       r.desc.toLowerCase().includes(query) ||
+                       r.author.toLowerCase().includes(query) ||
+                       r.bncc.toLowerCase().includes(query) ||
+                       r.school.toLowerCase().includes(query);
+        const matchSub = sub === 'ALL' || r.subproject === sub;
+        const matchDua = dua === 'ALL' || r.dua === dua;
+        const matchType = currentType === 'ALL' || r.type === currentType;
+        return matchQ && matchSub && matchDua && matchType;
+      });
+
+      announce(`${filtered.length} produções encontradas.`);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">Nenhuma produção encontrada para os filtros selecionados.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => `
+        <article class="bento-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-amber-500/50">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-300">${r.type}</span>
+              <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">${r.dua}</span>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase text-amber-600 dark:text-amber-400">Núcleo de ${r.subproject}</p>
+              <h3 class="font-bold text-lg leading-snug mt-0.5">${r.title}</h3>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">${r.desc}</p>
+          </div>
+
+          <div class="pt-4 mt-5 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div class="text-[11px] text-slate-500">
+              <p class="font-bold text-slate-700 dark:text-slate-200 truncate">${r.author}</p>
+              <p class="truncate">${r.school}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button onclick="likeResource(${r.id})" aria-label="Curtir" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-rose-500 text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="heart" class="w-3.5 h-3.5"></i> ${r.likes}
+                </button>
+                <button onclick="speakCard(${r.id})" aria-label="Ouvir resumo" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-amber-500">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <button onclick="openDetail(${r.id})" class="px-3.5 py-2 rounded-xl bg-[#0F294A] hover:bg-blue-800 text-white text-xs font-bold transition">
+                Explorar & Plano
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function openDetail(id) {
+      const r = resources.find(item => item.id === id);
+      if (!r) return;
+      activeResource = r;
+      document.getElementById('mBadge').innerText = `${r.type} • Núcleo de ${r.subproject}`;
+      document.getElementById('mDuaBadge').innerText = `${r.dua} (DUA)`;
+      document.getElementById('mTitle').innerText = r.title;
+      document.getElementById('mAuthor').innerText = `Autoria: ${r.author} | ${r.school}`;
+      document.getElementById('mDesc').innerText = r.desc;
+      document.getElementById('mAltText').innerText = r.altText || "Recurso com descrição textual estruturada.";
+      document.getElementById('mBncc').innerText = r.bncc;
+      document.getElementById('mAbnt').innerText = formatAbnt(r);
+      document.getElementById('mLink').href = r.link;
+      document.getElementById('mQr').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(r.link)}`;
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      document.getElementById('detailModal').classList.remove('flex');
+    }
+
+    function openLessonPlanModal() {
+      if (!activeResource) return;
+      const r = activeResource;
+      document.getElementById('lpTitle').innerText = `Plano de Aula: ${r.title}`;
+      document.getElementById('lpMeta').innerText = `Elaboração: ${r.author} • ${r.school}`;
+      document.getElementById('lpArea').innerText = `Núcleo de ${r.subproject} (${r.type})`;
+      document.getElementById('lpDua').innerText = r.dua;
+      document.getElementById('lpBncc').innerText = r.bncc;
+      document.getElementById('lpObj').innerText = `Promover a aprendizagem ativa e significativa por meio da aplicação pedagógica do recurso "${r.title}", articulando conhecimentos curriculares, participação estudantil e acolhimento educativo.`;
+      document.getElementById('lpSteps').innerHTML = `
+        <li><strong>Momento Inicial (15 min):</strong> Contextualização do tema com a turma, levantamento dos conhecimentos prévios e apresentação do recurso (${r.type}).</li>
+        <li><strong>Desenvolvimento e Mediação (50 min):</strong> Aplicação prática descrita na proposta: ${r.desc}</li>
+        <li><strong>Sistematização e Avaliação Formativa (25 min):</strong> Socialização dos resultados, esclarecimento de dúvidas coletivas e registro reflexivo da participação dos estudantes.</li>
+      `;
+      document.getElementById('lpIncl').innerText = r.altText || "Garantir leitura coletiva das orientações, apoio individualizado e ampliação visual dos materiais projetados.";
+      document.getElementById('lpAbnt').innerText = formatAbnt(r);
+
+      const modal = document.getElementById('lessonPlanModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeLessonPlanModal() {
+      document.getElementById('lessonPlanModal').classList.add('hidden');
+      document.getElementById('lessonPlanModal').classList.remove('flex');
+    }
+
+    function openProjectorMode() {
+      if (!activeResource) return;
+      const r = activeResource;
+      document.getElementById('pjMeta').innerText = `Núcleo de ${r.subproject} • ${r.type}`;
+      document.getElementById('pjTitle').innerText = r.title;
+      document.getElementById('pjDesc').innerText = r.desc;
+      document.getElementById('pjQr').src = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(r.link)}`;
+
+      const modal = document.getElementById('projectorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeProjectorMode() {
+      document.getElementById('projectorModal').classList.add('hidden');
+      document.getElementById('projectorModal').classList.remove('flex');
+    }
+
+    function copyAbnt() {
+      navigator.clipboard.writeText(document.getElementById('mAbnt').innerText);
+      const btn = document.getElementById('copyAbntBtn');
+      btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i> Citação Copiada!`;
+      lucide.createIcons();
+      setTimeout(() => {
+        btn.innerHTML = `<i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Citação ABNT`;
+        lucide.createIcons();
+      }, 2000);
+    }
+
+    function openSubmitModal() {
+      document.getElementById('submitModal').classList.remove('hidden');
+      document.getElementById('submitModal').classList.add('flex');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.add('hidden');
+      document.getElementById('submitModal').classList.remove('flex');
+    }
+
+    function handleNewResource(e) {
+      e.preventDefault();
+      const item = {
+        id: Date.now(),
+        title: document.getElementById('fTitle').value,
+        author: document.getElementById('fAuthor').value,
+        subproject: document.getElementById('fSubproject').value,
+        school: document.getElementById('fSchool').value,
+        type: document.getElementById('fType').value,
+        dua: document.getElementById('fDua').value,
+        year: 2026,
+        bncc: document.getElementById('fBncc').value || "Alinhado à BNCC e ao DCRB",
+        desc: document.getElementById('fDesc').value,
+        altText: document.getElementById('fAltText').value || "Recurso cadastrado com descrição textual acessível.",
+        link: document.getElementById('fLink').value,
+        likes: 1
+      };
+      resources.unshift(item);
+      localStorage.setItem('proinn_uneb_resources_v2', JSON.stringify(resources));
+      renderResources();
+      closeSubmitModal();
+      e.target.reset();
+      announce("Nova produção publicada com sucesso.");
+    }
+
+    function likeResource(id) {
+      const r = resources.find(item => item.id === id);
+      if (r) {
+        r.likes++;
+        localStorage.setItem('proinn_uneb_resources_v2', JSON.stringify(resources));
+        renderResources();
+      }
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(resources, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'acervo_proinn_uneb.json';
+      a.click();
+    }
+
+    function changeFontSize(delta) {
+      fontSize = Math.min(22, Math.max(13, fontSize + delta));
+      document.documentElement.style.setProperty('--base-font-size', fontSize + 'px');
+      announce(`Tamanho da fonte ajustado para ${fontSize} pixels`);
+    }
+
+    function resetFontSize() {
+      fontSize = 16;
+      document.documentElement.style.setProperty('--base-font-size', '16px');
+      announce("Tamanho da fonte restaurado");
+    }
+
+    function toggleDyslexiaFont() {
+      document.body.classList.toggle('dyslexia-font');
+      const active = document.body.classList.contains('dyslexia-font');
+      document.getElementById('btnDyslexia').setAttribute('aria-pressed', active);
+      announce(active ? "Tipografia de leitura fácil ativada" : "Tipografia padrão restaurada");
+    }
+
+    function toggleHighContrast() {
+      document.body.classList.toggle('high-contrast');
+      const active = document.body.classList.contains('high-contrast');
+      document.getElementById('btnContrast').setAttribute('aria-pressed', active);
+      announce(active ? "Modo alto contraste ativado" : "Modo alto contraste desativado");
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'pt-BR';
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakPageSummary() {
+      speakText(`Bem-vindo ao Repositório Digital Aberto do PROINN UNEB, Programa de Iniciação à Docência Norma Neyde. Atualmente o acervo conta com ${resources.length} produções pedagógicas compartilhadas pelos subprojetos.`);
+    }
+
+    function speakCard(id) {
+      const r = resources.find(item => item.id === id);
+      if (r) speakText(`${r.title}. Subprojeto de ${r.subproject}. Autoria de ${r.author}. ${r.desc}`);
+    }
+
+    function activateVLibras() {
+      if (!document.getElementById('vlibras-script')) {
+        const div = document.createElement('div');
+        div.setAttribute('vw', '');
+        div.className = 'enabled';
+        div.innerHTML = `<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>`;
+        document.body.appendChild(div);
+
+        const s = document.createElement('script');
+        s.id = 'vlibras-script';
+        s.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+        s.onload = () => {
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+          announce("Intérprete virtual VLibras carregado.");
+        };
+        document.body.appendChild(s);
+      } else {
+        const btn = document.querySelector('[vw-access-button]');
+        if (btn) btn.click();
+      }
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && e.key === '1') {
+        e.preventDefault();
+        document.getElementById('main-content').focus();
+      }
+      if (e.altKey && e.key === '2') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+      if (e.key === 'Escape') {
+        closeProjectorMode();
+        closeLessonPlanModal();
+        closeDetailModal();
+        closeSubmitModal();
+      }
+    });
+
+    renderCarousel();
+    renderResources();
+  </script>
+</body>
+</html>
